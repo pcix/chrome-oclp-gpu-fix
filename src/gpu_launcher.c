@@ -24,7 +24,6 @@
 #define REAL_SUFFIX ".real"
 
 int main(int argc, char *argv[]) {
-  (void)argc;
   char self[PATH_MAX], resolved[PATH_MAX];
   uint32_t size = sizeof(self);
   if (_NSGetExecutablePath(self, &size) != 0 || !realpath(self, resolved)) return 127;
@@ -39,8 +38,18 @@ int main(int argc, char *argv[]) {
     return 127;
   }
 
+  // Yandex also uses the same helper for non-GPU services. Leave their
+  // environment untouched and avoid loading the Metal shim into them.
+  int is_gpu = 0;
+  for (int i = 1; i < argc; ++i) {
+    if (strcmp(argv[i], "--type=gpu-process") == 0) {
+      is_gpu = 1;
+      break;
+    }
+  }
+
   char shim[PATH_MAX];
-  if (snprintf(shim, sizeof shim, "%s/%s", dir, SHIM_NAME) < (int)sizeof shim &&
+  if (is_gpu && snprintf(shim, sizeof shim, "%s/%s", dir, SHIM_NAME) < (int)sizeof shim &&
       access(shim, R_OK) == 0) {
     setenv("DYLD_INSERT_LIBRARIES", shim, 1);
   }

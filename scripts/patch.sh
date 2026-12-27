@@ -257,9 +257,9 @@ patch_app() {
     installed+=("$version")
     local suffixes=("${HELPER_SUFFIXES[@]}")
     # Browsers without the Aperitif helpers (e.g. Opera) run the GPU process in the
-    # generic "<product> Helper". Vivaldi ships the Aperitif helpers but still starts
+    # generic "<product> Helper". Vivaldi and Yandex ship Aperitif helpers but can run
     # the GPU process in the generic one.
-    if [[ ! -d "$vdir/Helpers/$product Helper (Aperitif).app" || "$product" == Vivaldi* ]]; then
+    if [[ ! -d "$vdir/Helpers/$product Helper (Aperitif).app" || "$product" == Vivaldi* || "$product" == Yandex ]]; then
       suffixes+=("Helper")
     fi
     if [[ $MODE == install ]]; then
