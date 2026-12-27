@@ -33,7 +33,7 @@ if [[ ${#WATCH_APPS[@]} -eq 0 ]]; then
   for name in "Google Chrome" "Google Chrome Beta" "Google Chrome Dev" "Google Chrome Canary" \
               "Brave Browser" "Brave Browser Beta" "Brave Browser Nightly" \
               "Microsoft Edge" "Microsoft Edge Beta" "Microsoft Edge Dev" "Microsoft Edge Canary" \
-              "Opera" "Opera Beta" "Opera Developer" "Vivaldi" "Vivaldi Snapshot" "Chromium"; do
+              "Opera" "Opera Beta" "Opera Developer" "Vivaldi" "Vivaldi Snapshot" "Chromium" "Yandex"; do
     [[ -d "/Applications/$name.app" ]] && WATCH_APPS+=("/Applications/$name.app")
   done
 fi
@@ -71,4 +71,4 @@ launchctl bootout "gui/$(id -u)/$AGENT_LABEL" 2>/dev/null || true
 launchctl bootstrap "gui/$(id -u)" "$AGENT"
 
 echo
-echo "Installed. Quit the browser completely (Cmd+Q) and reopen it, then check chrome://gpu (brave://gpu)."
+echo "Installed. Quit the browser completely (Cmd+Q) and reopen it, then check chrome://gpu, brave://gpu or browser://gpu (Yandex)."

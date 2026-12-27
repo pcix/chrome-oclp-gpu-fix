@@ -26,7 +26,7 @@ body:
     id: browser
     attributes:
       label: Browser and version
-      description: From chrome://version or brave://version
+      description: From chrome://version, brave://version or browser://version (Yandex)
       placeholder: Chrome 159.0.8154.113 / Brave 1.101.68
     validations:
       required: true
@@ -50,7 +50,7 @@ body:
     id: gpu
     attributes:
       label: Graphics Feature Status
-      description: Copy the "Graphics Feature Status" section from chrome://gpu (or brave://gpu) after restarting the browser.
+      description: Copy the "Graphics Feature Status" section from chrome://gpu, brave://gpu or browser://gpu (Yandex) after restarting the browser.
       render: text
   - type: textarea
     id: notes

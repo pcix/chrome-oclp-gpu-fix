@@ -20,9 +20,17 @@ cd ~/chrome-oclp-gpu-fix && ./scripts/install.sh
 ```
 
 3. Quit the browser with **Cmd+Q** and reopen it.
-4. Open `chrome://gpu` (`brave://gpu`, `edge://gpu`, `opera://gpu`): the lines should say **Hardware accelerated**.
+4. Open `chrome://gpu`, `brave://gpu`, `edge://gpu`, `opera://gpu` or `browser://gpu` (Yandex Browser) and look for **Hardware accelerated**.
 
-The patch re-applies itself automatically when the browser updates.
+The patch re-applies itself automatically when a supported browser updates.
+
+To patch only Yandex Browser and check WebGL after restarting it, run these commands from the repository directory:
+
+```bash
+./scripts/install.sh /Applications/Yandex.app
+# Quit Yandex Browser with Cmd+Q and reopen it before checking.
+./scripts/check.sh /Applications/Yandex.app
+```
 
 **Update:** `cd ~/chrome-oclp-gpu-fix && git pull && ./scripts/install.sh`
 **Uninstall:** `cd ~/chrome-oclp-gpu-fix && ./scripts/uninstall.sh` (restores the original browser files)
@@ -54,7 +62,7 @@ Tested with the official Electron 45.8.2 runtime (Chromium 156): GPU compositing
 
 Should also work on other Haswell/Broadwell Macs on Sonoma, Sequoia or Tahoe: MacBook Pro 11,1–11,4 / 12,1, MacBook Air 6,x / 7,x,
 iMac 14,1 / 16,x. Not tested yet: [reports are welcome](https://github.com/Giovagni/chrome-oclp-gpu-fix/issues/new?template=compatibility-report.yml).
-Supported browsers: Chrome (also Beta / Dev / Canary), Brave (also Beta / Nightly), Microsoft Edge (also Beta / Dev / Canary), Opera (also Beta / Developer), Vivaldi (also Snapshot). Chromium is detected but untested. Browser versions older than Chromium 152 still have the OpenGL backend and are skipped. Other Chromium browsers (Arc, …) are not patched automatically; you can try `./scripts/patch.sh "/Applications/Name.app"` (untested, `--uninstall` reverts it). Electron apps: Electron 44+ via `electron.sh`.
+Supported browsers: Chrome (also Beta / Dev / Canary), Brave (also Beta / Nightly), Microsoft Edge (also Beta / Dev / Canary), Opera (also Beta / Developer), Vivaldi (also Snapshot). Chromium and Yandex Browser are detected but untested on Intel Macs with OCLP. Browser versions older than Chromium 152 still have the OpenGL backend and are skipped. Other Chromium browsers (Arc, …) are not patched automatically; you can try `./scripts/patch.sh "/Applications/Name.app"` (untested, `--uninstall` reverts it). Electron apps: Electron 44+ via `electron.sh`.
 
 ## Known limits
 

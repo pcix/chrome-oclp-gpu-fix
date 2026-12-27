@@ -30,7 +30,7 @@ KNOWN_APPS=(
   "Microsoft Edge" "Microsoft Edge Beta" "Microsoft Edge Dev" "Microsoft Edge Canary"
   "Opera" "Opera Beta" "Opera Developer"
   "Vivaldi" "Vivaldi Snapshot"
-  "Chromium"
+  "Chromium" "Yandex"
 )
 # Helper variants that can host --type=gpu-process (prefixed with the product name).
 HELPER_SUFFIXES=("Helper (GPU)" "Helper (Aperitif)" "Helper (Aperitif GPU)")
